@@ -1,44 +1,64 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SehaTech - منصة الرعاية الصحية المتكاملة</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SehaTech | الحلول الرقمية والرعاية الصحية الذكية</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        body { font-family: 'Tajawal', sans-serif; }
-        .transition-all { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
-    </style>
-<script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
-  }
-}
-</script>
-</head>
-<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
-    <div id="root"></div>
-    <script>
-      (function(d,t) {
-        var BASE_URL = "https://chatwoot.panel.merchility.com/"; // Provided by Chatwoot
-        var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
-        g.src=BASE_URL+"/packs/js/sdk.js";
-        g.defer = true;
-        g.async = true;
-        s.parentNode.insertBefore(g,s);
-        g.onload=function(){
-          window.chatwootSDK.run({
-            websiteToken: 'C1tVBhVgRsGA1vrRwJqEb7Sz', // Provided by Chatwoot
-            baseUrl: BASE_URL
-          })
+        /* نظام الخطوط المدمج */
+        body { 
+            font-family: 'Inter', 'IBM Plex Sans Arabic', 'Cairo', sans-serif; 
         }
-      })(document,"script");
+        
+        /* تدرج الألوان الطبي المدمج */
+        .medical-gradient {
+            background: radial-gradient(circle at top right, #f0fdfa, #ecfeff, #ffffff 75%);
+        }
+
+        /* 🔒 حماية خصوصية العرض: إخفاء أيقونات الواتساب داخل الشات وويدجت */
+        .woot-widget-bubble [data-channel="whatsapp"],
+        .woot-widget-bubble .whatsapp,
+        a[href*="wa.me"] {
+            display: none !important;
+        }
+
+        .transition-all { transition: all 0.3s ease; }
+    </style>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+      }
+    }
     </script>
-</body>
-</html>
+</head>
+
+<body class="bg-white text-slate-900 overflow-x-hidden medical-gradient">
+
+    <div id="root"></div>
+
+    <div id="app" class="min-h-screen">
+
+        <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-md border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex items-center justify-between h-20">
+
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                        <div class="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg shadow-teal-100">S</div>
+                        <span class="font-bold text-xl text-teal-900">SehaTech</span>
+                    </div>
+
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="#services" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-all">الخدمات</a>
+                        <a href="#workflow" class="text-sm font-medium text-slate-600
